@@ -1,5 +1,6 @@
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import Navbar from "./components/Navbar";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -31,7 +32,8 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className="font-sans antialiased bg-base-100 text-base-content">
+            <body className="font-sans antialiased bg-base-100 text-base-content">
+        <Navbar />
         {children}
       </body>
     </html>
