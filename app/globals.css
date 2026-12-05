@@ -1,2 +1,80 @@
 @import "tailwindcss";
-@plugin "daisyui";
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "skillswap-light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #FFFCF7;
+  --color-base-200: #F5EFE6;
+  --color-base-300: #E8DFD2;
+  --color-base-content: #1F2A2E;
+  --color-primary: #0F766E;
+  --color-primary-content: #FFFFFF;
+  --color-secondary: #EA580C;
+  --color-secondary-content: #FFFFFF;
+  --color-accent: #F59E0B;
+  --color-accent-content: #1F2A2E;
+  --color-neutral: #1F2A2E;
+  --color-neutral-content: #FFFCF7;
+  --color-info: #0284C7;
+  --color-info-content: #FFFFFF;
+  --color-success: #16A34A;
+  --color-success-content: #FFFFFF;
+  --color-warning: #D97706;
+  --color-warning-content: #FFFFFF;
+  --color-error: #DC2626;
+  --color-error-content: #FFFFFF;
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "skillswap-dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #0F1A1C;
+  --color-base-200: #142326;
+  --color-base-300: #1D3135;
+  --color-base-content: #E8F0EE;
+  --color-primary: #2DD4BF;
+  --color-primary-content: #042F2E;
+  --color-secondary: #FB923C;
+  --color-secondary-content: #1F0F05;
+  --color-accent: #FBBF24;
+  --color-accent-content: #1F1A05;
+  --color-neutral: #E8F0EE;
+  --color-neutral-content: #0F1A1C;
+  --color-info: #38BDF8;
+  --color-info-content: #04212F;
+  --color-success: #4ADE80;
+  --color-success-content: #052E16;
+  --color-warning: #FBBF24;
+  --color-warning-content: #1F1A05;
+  --color-error: #F87171;
+  --color-error-content: #2D0707;
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-bricolage);
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-bricolage);
+  }
+}
