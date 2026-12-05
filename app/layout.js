@@ -24,6 +24,13 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
       className={`${bricolage.variable} ${jakarta.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("theme");if(t){document.documentElement.setAttribute("data-theme",t)}else if(window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","skillswap-dark")}}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="font-sans antialiased bg-base-100 text-base-content">
         {children}
       </body>
