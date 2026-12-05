@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 import { FaHandsHelping } from "react-icons/fa";
 import {
   FiMenu,
@@ -12,9 +13,7 @@ import {
   FiLogOut,
 } from "react-icons/fi";
 import ThemeToggle from "./ThemeToggle";
-
-// TEMPORARY: replaced with the real logged-in user in Step 13
-const user = { name: "Mahbuba", image: "https://i.pravatar.cc/100" };
+import { useSession, signOut } from "@/lib/auth-client";
 
 const publicLinks = [
   { href: "/", label: "Home" },
@@ -37,13 +36,18 @@ function closeDropdown() {
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { data: session, isPending } = useSession();
+  const user = session?.user;
 
   const isActive = (href) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     closeDropdown();
-    // Real logout is added in Step 13
+    await signOut();
+    toast.success("You have been logged out");
+    router.push("/");
   };
 
   return (
@@ -108,7 +112,9 @@ export default function Navbar() {
         <div className="navbar-end gap-2">
           <ThemeToggle />
 
-          {user ? (
+          {isPending ? (
+            <div className="skeleton w-10 h-10 rounded-full" />
+          ) : user ? (
             <>
               <div className="dropdown dropdown-end">
                 <div
@@ -123,7 +129,12 @@ export default function Navbar() {
                   >
                     <div className="w-10 rounded-full ring-2 ring-primary ring-offset-2 ring-offset-base-100">
                       <img
-                        src={user.image}
+                        src={
+                          user.image ||
+                          `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                            user.name || "User"
+                          )}&background=0F766E&color=fff`
+                        }
                         alt={user.name}
                         referrerPolicy="no-referrer"
                       />

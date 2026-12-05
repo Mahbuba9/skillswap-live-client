@@ -2,6 +2,7 @@ import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import AppToaster from "./components/AppToaster";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -33,11 +34,12 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-        <body className="font-sans antialiased bg-base-100 text-base-content min-h-screen flex flex-col">
-          <Navbar />
-          <div className="flex-1">{children}</div>
-          <Footer />
-       </body>
+      <body className="font-sans antialiased bg-base-100 text-base-content min-h-screen flex flex-col">
+        <Navbar />
+        <div className="flex-1">{children}</div>
+        <Footer />
+        <AppToaster />
+      </body>
     </html>
   );
 }
