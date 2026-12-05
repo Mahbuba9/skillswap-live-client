@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
@@ -39,6 +40,17 @@ export default function Navbar() {
   const router = useRouter();
   const { data: session, isPending } = useSession();
   const user = session?.user;
+
+    // Welcome toast after returning from GitHub login
+  useEffect(() => {
+    if (!user) return;
+    try {
+      if (sessionStorage.getItem("socialLogin")) {
+        sessionStorage.removeItem("socialLogin");
+        toast.success(`Welcome, ${user.name}!`);
+      }
+    } catch {}
+  }, [user]);
 
   const isActive = (href) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
