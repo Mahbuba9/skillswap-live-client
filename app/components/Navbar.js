@@ -28,6 +28,8 @@ const privateLinks = [
   { href: "/profile", label: "My Profile", icon: FiUser },
 ];
 
+const activeClass = "bg-primary/15 text-primary font-semibold";
+
 // DaisyUI dropdowns stay open while focused, so remove focus after a click
 function closeDropdown() {
   if (document.activeElement instanceof HTMLElement) {
@@ -41,7 +43,7 @@ export default function Navbar() {
   const { data: session, isPending } = useSession();
   const user = session?.user;
 
-    // Welcome toast after returning from GitHub login
+  // Welcome toast after returning from GitHub login
   useEffect(() => {
     if (!user) return;
     try {
@@ -85,7 +87,7 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     onClick={closeDropdown}
-                    className={isActive(link.href) ? "menu-active" : ""}
+                    className={isActive(link.href) ? activeClass : ""}
                   >
                     {link.label}
                   </Link>
@@ -111,7 +113,7 @@ export default function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={isActive(link.href) ? "menu-active" : ""}
+                  className={isActive(link.href) ? activeClass : ""}
                 >
                   {link.label}
                 </Link>
@@ -163,7 +165,7 @@ export default function Navbar() {
                       <Link
                         href={href}
                         onClick={closeDropdown}
-                        className={isActive(href) ? "menu-active" : ""}
+                        className={isActive(href) ? activeClass : ""}
                       >
                         <Icon /> {label}
                       </Link>
