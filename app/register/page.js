@@ -34,11 +34,14 @@ function validate(values) {
     errors.email = "Please enter a valid email address.";
   }
 
-  try {
-    const url = new URL(values.photoURL.trim());
-    if (!["http:", "https:"].includes(url.protocol)) throw new Error();
-  } catch {
-    errors.photoURL = "Please enter a valid image link starting with https://";
+  // Photo URL is optional, but if filled in it must be a real link
+  if (values.photoURL.trim()) {
+    try {
+      const url = new URL(values.photoURL.trim());
+      if (!["http:", "https:"].includes(url.protocol)) throw new Error();
+    } catch {
+      errors.photoURL = "Please enter a valid image link starting with https://";
+    }
   }
 
   const failed = passwordRules.filter((rule) => !rule.test(values.password));
@@ -84,7 +87,7 @@ export default function RegisterPage() {
       name: values.name.trim(),
       email: values.email.trim().toLowerCase(),
       password: values.password,
-      image: values.photoURL.trim(),
+      image: values.photoURL.trim() || undefined,
     });
     setLoading(false);
 
@@ -182,10 +185,10 @@ export default function RegisterPage() {
               {errors.email && <p className="mt-1 text-sm text-error">{errors.email}</p>}
             </div>
 
-            {/* Photo URL */}
+            {/* Photo URL (optional) */}
             <div>
               <label htmlFor="photoURL" className="block mb-2 font-medium">
-                Photo URL
+                Photo URL <span className="font-normal opacity-60">(optional)</span>
               </label>
               <label className={`input w-full ${errors.photoURL ? "input-error" : ""}`}>
                 <FiImage className="opacity-60" />
@@ -198,8 +201,12 @@ export default function RegisterPage() {
                   onChange={handleChange}
                 />
               </label>
-              {errors.photoURL && (
+              {errors.photoURL ? (
                 <p className="mt-1 text-sm text-error">{errors.photoURL}</p>
+              ) : (
+                <p className="mt-1 text-sm opacity-60">
+                  Leave empty to use your initials as your profile picture.
+                </p>
               )}
             </div>
 
