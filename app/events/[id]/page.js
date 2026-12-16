@@ -132,7 +132,11 @@ export default async function EventDetailsPage({ params }) {
             )}
 
             <div className="mt-6">
-              <JoinButton eventId={event._id} isFull={isFull} />
+                            <JoinButton
+                eventId={event._id}
+                isFull={isFull}
+                creatorEmail={event.creatorEmail}
+                />
             </div>
             <p className="mt-3 text-center text-sm opacity-60">
               You need to be logged in to join.
