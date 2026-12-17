@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# SkillSwap Live
 
-## Getting Started
+A community-driven platform where neighbours create, join, and track social service events in their local area, from winter clothes drives in Mirpur to tree plantations in Uttara.
 
-First, run the development server:
+**Live site:** https://skillswap-live-client.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Create and manage events:** logged-in users can host events with a title, description, type, thumbnail, location, future date, and seat limit, then edit or delete their own events.
+- **Join events in one click:** anyone can view event details, and logged-in users can join. Duplicate joins and full events are blocked on the server.
+- **Upcoming events with search and filter:** only future events are shown, with live search by title or location and filtering by event type.
+- **Live seat tracking:** every event shows how many volunteers joined and how many seats are left, with a progress bar.
+- **Secure authentication:** email/password and GitHub login with BetterAuth and MongoDB, plus JWT-protected API routes so users can only change their own events.
+- **Joined events dashboard:** a private page listing every event the user joined, sorted by date.
+- **Profile update:** users can change their name and profile picture.
+- **Light and dark themes:** a theme toggle that changes the whole site and remembers the choice.
+- **Responsive design with loading skeletons:** works on mobile, tablet, and desktop.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Frontend:** Next.js (App Router), DaisyUI, Tailwind CSS, React Hot Toast, React Icons
+- **Authentication:** BetterAuth with MongoDB adapter and JWT plugin
+- **Backend:** Express.js, MongoDB, jose (JWT verification)
 
-## Learn More
+## Repositories
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Client: https://github.com/Mahbuba9/skillswap-live-client
+- Server: https://github.com/Mahbuba9/skillswap-live-server
